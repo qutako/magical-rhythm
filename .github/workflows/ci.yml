@@ -1,0 +1,99 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  frontend-test:
+    name: Frontend Tests
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: magical-rhythm-web/package-lock.json
+
+      - name: Install dependencies
+        working-directory: magical-rhythm-web
+        run: npm ci
+
+      - name: Run tests
+        working-directory: magical-rhythm-web
+        run: npm test -- --watchAll=false --coverage
+
+      - name: Build
+        working-directory: magical-rhythm-web
+        run: npm run build
+
+      - name: Upload coverage
+        uses: codecov/codecov-action@v3
+        with:
+          directory: magical-rhythm-web/coverage
+          flags: frontend
+          fail_ci_if_error: false
+
+  backend-test:
+    name: Backend Tests
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: magical-rhythm-web/backend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: magical-rhythm-web/backend
+        run: npm ci
+
+      - name: Run tests
+        working-directory: magical-rhythm-web/backend
+        run: npm test -- --watchAll=false --coverage
+
+      - name: Build
+        working-directory: magical-rhythm-web/backend
+        run: npm run build
+
+      - name: Upload coverage
+        uses: codecov/codecov-action@v3
+        with:
+          directory: magical-rhythm-web/backend/coverage
+          flags: backend
+          fail_ci_if_error: false
+
+  security-scan:
+    name: Security Scan
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Run npm audit (frontend)
+        working-directory: magical-rhythm-web
+        run: npm audit --audit-level=high
+        continue-on-error: true
+
+      - name: Run npm audit (backend)
+        working-directory: magical-rhythm-web/backend
+        run: npm audit --audit-level=high
+        continue-on-error: true

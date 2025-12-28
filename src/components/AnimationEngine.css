@@ -1,0 +1,134 @@
+/* Animation Engine CSS - Rhythm-based text animations */
+
+.animation-engine {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100px;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  backdrop-filter: blur(5px);
+  margin: 0 auto;
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+}
+
+.animation-text {
+  font-size: 3rem;
+  font-weight: bold;
+  text-align: center;
+  color: white;
+  min-height: 1.2em;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.3s ease-in-out;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Animation states for each step */
+.animation-text.animation-step-0,
+.animation-text.animation-step-1,
+.animation-text.animation-step-2,
+.animation-text.animation-step-3,
+.animation-text.animation-step-4 {
+  opacity: 1;
+  transform: scale(1);
+  animation: textPulse 0.6s ease-in-out;
+}
+
+/* Keyframe animations */
+@keyframes textPulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+/* Specific styling for different text types */
+.animation-text.animation-step-0,
+.animation-text.animation-step-1 {
+  /* マジカル and リズム - core game words */
+  color: #feca57;
+  font-weight: 900;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.animation-text.animation-step-2,
+.animation-text.animation-step-4 {
+  /* Previous word and current word - player words */
+  color: #48dbfb;
+  font-weight: 700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.animation-text.animation-step-3 {
+  /* と言ったら - connector phrase */
+  color: #ff9ff3;
+  font-weight: 600;
+  font-size: 2.5rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .animation-text {
+    font-size: 2.5rem;
+  }
+  
+  .animation-text.animation-step-3 {
+    font-size: 2rem;
+  }
+  
+  .animation-engine {
+    min-height: 80px;
+    padding: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .animation-text {
+    font-size: 2rem;
+  }
+  
+  .animation-text.animation-step-3 {
+    font-size: 1.5rem;
+  }
+  
+  .animation-engine {
+    min-height: 60px;
+    padding: 0.5rem;
+  }
+}

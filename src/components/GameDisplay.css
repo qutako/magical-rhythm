@@ -1,0 +1,447 @@
+.game-display {
+  padding: 0.5rem 1rem;
+  max-width: 100%;
+  margin: 0 auto;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* Game Status Section - Compact */
+.game-status {
+  text-align: center;
+  margin-bottom: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.game-status.playing {
+  background: linear-gradient(135deg, #e8f5e8 0%, #b8e6b8 100%);
+  border: 2px solid #4caf50;
+}
+
+.game-status.finished {
+  background: linear-gradient(135deg, #fff3e0 0%, #ffcc80 100%);
+  border: 2px solid #ff9800;
+}
+
+.game-status h2 {
+  margin: 0 0 0.25rem 0;
+  color: #333;
+  font-size: 1.2rem;
+}
+
+.winner-announcement {
+  font-size: 1.1rem;
+  color: #ff9800;
+  font-weight: bold;
+  margin: 0.25rem 0;
+}
+
+.current-turn-info {
+  font-size: 1rem;
+  color: #4caf50;
+  margin: 0.25rem 0;
+}
+
+.active-players-count {
+  color: #666;
+  margin: 0.25rem 0;
+  font-size: 0.9rem;
+}
+
+/* Players Section - Horizontal Layout */
+.players-section {
+  margin-bottom: 0.5rem;
+}
+
+.players-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Player Status Cards - Compact Horizontal */
+.player-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  border: 2px solid #e0e0e0;
+  background: #fff;
+  transition: all 0.3s ease;
+  min-width: 100px;
+  text-align: center;
+}
+
+.player-status.current-player {
+  border-color: #4caf50;
+  background: linear-gradient(135deg, #e8f5e8 0%, #f1f8e9 100%);
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+  transform: scale(1.05);
+}
+
+.player-status.eliminated-player {
+  border-color: #f44336;
+  background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+  opacity: 0.6;
+}
+
+.player-status.ai-player {
+  border-top: 3px solid #2196f3;
+}
+
+.player-status.human-player {
+  border-top: 3px solid #9c27b0;
+}
+
+.player-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.player-name {
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.player-type {
+  font-size: 0.75rem;
+  color: #666;
+  text-transform: capitalize;
+}
+
+.player-indicators {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+}
+
+.current-turn-indicator {
+  background: #4caf50;
+  color: white;
+  padding: 0.15rem 0.4rem;
+  border-radius: 10px;
+  font-size: 0.65rem;
+  font-weight: bold;
+  animation: pulse 2s infinite;
+}
+
+.elimination-indicator {
+  background: #f44336;
+  color: white;
+  padding: 0.15rem 0.4rem;
+  border-radius: 10px;
+  font-size: 0.65rem;
+  font-weight: bold;
+}
+
+.turn-order {
+  background: #e0e0e0;
+  color: #666;
+  padding: 0.15rem 0.4rem;
+  border-radius: 10px;
+  font-size: 0.65rem;
+  font-weight: bold;
+}
+
+/* Word History Section - Compact Inline */
+.word-history {
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.word-history h3 {
+  margin: 0 0 0.5rem 0;
+  color: white;
+  font-size: 1rem;
+  display: inline-block;
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.word-history.empty {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.word-history.empty p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.word-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.word-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  backdrop-filter: blur(5px);
+}
+
+.word-entry .word {
+  font-weight: bold;
+  color: white;
+  font-size: 1rem;
+}
+
+.word-entry .player-name {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.8rem;
+  font-weight: normal;
+}
+
+.word-entry .response-time {
+  display: none; /* Hide response time for cleaner look */
+}
+
+.word-count {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+}
+
+/* Judge Character with Speech Bubble */
+.judge-character {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  animation: judgeAppear 0.3s ease-out;
+}
+
+@keyframes judgeAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.judge-avatar {
+  font-size: 1.5rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.judge-speech-bubble {
+  position: relative;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.75rem;
+  color: #333;
+  max-width: 200px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.judge-speech-bubble::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 6px solid transparent;
+  border-right-color: rgba(255, 255, 255, 0.95);
+}
+
+.judge-speech-bubble.valid {
+  border: 2px solid #4caf50;
+}
+
+.judge-speech-bubble.invalid {
+  border: 2px solid #f44336;
+}
+
+.judge-verdict {
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+.judge-speech-bubble.valid .judge-verdict {
+  color: #4caf50;
+}
+
+.judge-speech-bubble.invalid .judge-verdict {
+  color: #f44336;
+}
+
+.judge-reason {
+  color: #555;
+  line-height: 1.3;
+}
+
+/* Word Entry with Tooltip */
+.word-entry {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  backdrop-filter: blur(5px);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.word-entry:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.word-entry.invalid-word {
+  background: rgba(244, 67, 54, 0.3);
+  border: 1px solid rgba(244, 67, 54, 0.5);
+}
+
+.word-tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(50, 50, 50, 0.95);
+  color: white;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  white-space: nowrap;
+  z-index: 100;
+  margin-bottom: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  animation: tooltipFadeIn 0.15s ease-out;
+}
+
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.word-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: rgba(50, 50, 50, 0.95);
+}
+
+.tooltip-verdict {
+  font-weight: bold;
+}
+
+/* Error Display */
+.error-display {
+  background: #ffebee;
+  border: 1px solid #f44336;
+  border-radius: 6px;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+.error-display h4 {
+  margin: 0 0 0.5rem 0;
+  color: #f44336;
+}
+
+.error-display p {
+  margin: 0;
+  color: #d32f2f;
+}
+
+/* Animations */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(76, 175, 80, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(76, 175, 80, 0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .game-display {
+    padding: 0.25rem 0.5rem;
+  }
+  
+  .players-row {
+    gap: 0.5rem;
+  }
+  
+  .player-status {
+    min-width: 80px;
+    padding: 0.4rem 0.5rem;
+  }
+  
+  .player-name {
+    font-size: 0.85rem;
+  }
+  
+  .player-type {
+    font-size: 0.7rem;
+  }
+  
+  .game-status h2 {
+    font-size: 1rem;
+  }
+  
+  .current-turn-info {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-display {
+    padding: 0.25rem;
+  }
+  
+  .game-status {
+    padding: 0.5rem;
+  }
+  
+  .player-status {
+    min-width: 70px;
+    padding: 0.3rem 0.4rem;
+  }
+  
+  .player-name {
+    font-size: 0.8rem;
+  }
+  
+  .game-status h2 {
+    font-size: 0.95rem;
+  }
+}

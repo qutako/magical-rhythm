@@ -1,0 +1,62 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# Dependencies
+/node_modules
+/backend/node_modules
+/.pnp
+.pnp.js
+
+# Testing
+/coverage
+/backend/coverage
+
+# Production builds
+/build
+/backend/dist
+
+# CDK
+/backend/cdk.out
+
+# Environment files (keep .env.development and .env.production as templates)
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
+
+# IDE and editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# AWS credentials (NEVER commit these)
+.aws/
+credentials
+*.pem
+*.key
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# Debug files
+debug_*.tsx
+debug_*.js
